@@ -9,7 +9,7 @@ info:
     Apenas o endpoint health está implementado.
 
 servers:
-  - url: http://localhost:3001
+  - url: /
     description: Ambiente local
 
 tags:
