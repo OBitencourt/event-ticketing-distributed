@@ -1,0 +1,200 @@
+openapi: 3.0.3
+
+info:
+  title: Event Ticketing API
+  version: 0.1.0
+  description: >
+    API REST para gestão de eventos e bilhética.
+    Contrato inicial da primeira entrega.
+    Apenas o endpoint health está implementado.
+
+servers:
+  - url: http://localhost:3001
+    description: Ambiente local
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Users
+  - name: Events
+  - name: Ticket Types
+  - name: Orders
+  - name: Tickets
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Verificar estado da API
+      responses:
+        "200":
+          description: Serviço operacional
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+              example:
+                status: ok
+
+  /api/auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Autenticar utilizador
+      x-implemented: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+            example:
+              email: user@example.com
+              password: example-password
+      responses:
+        "200":
+          description: Autenticação bem-sucedida
+          content:
+            application/json:
+              example:
+                token: example-jwt
+        "400":
+          description: Dados inválidos
+        "401":
+          description: Credenciais inválidas
+
+  /api/events:
+    get:
+      tags:
+        - Events
+      summary: Listar eventos
+      x-implemented: false
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Lista de eventos
+          content:
+            application/json:
+              example:
+                - id: 550e8400-e29b-41d4-a716-446655440000
+                  name: Festival de Verão
+                  location: Viana do Castelo
+                  capacity: 500
+                  status: published
+        "401":
+          description: Autenticação necessária
+
+    post:
+      tags:
+        - Events
+      summary: Criar evento
+      x-implemented: false
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - location
+                - starts_at
+                - ends_at
+                - capacity
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                location:
+                  type: string
+                starts_at:
+                  type: string
+                  format: date-time
+                ends_at:
+                  type: string
+                  format: date-time
+                capacity:
+                  type: integer
+                  minimum: 1
+            example:
+              name: Festival de Verão
+              description: Festival de música
+              location: Viana do Castelo
+              starts_at: "2027-07-10T18:00:00Z"
+              ends_at: "2027-07-11T01:00:00Z"
+              capacity: 500
+      responses:
+        "201":
+          description: Evento criado
+        "400":
+          description: Dados inválidos
+        "401":
+          description: Autenticação necessária
+        "403":
+          description: Permissões insuficientes
+
+  /api/tickets/validate:
+    post:
+      tags:
+        - Tickets
+      summary: Validar bilhete
+      x-implemented: false
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - validation_token
+              properties:
+                validation_token:
+                  type: string
+                  format: uuid
+            example:
+              validation_token: 550e8400-e29b-41d4-a716-446655440001
+      responses:
+        "200":
+          description: Bilhete validado
+          content:
+            application/json:
+              example:
+                valid: true
+                status: used
+        "400":
+          description: Identificador inválido
+        "401":
+          description: Autenticação necessária
+        "403":
+          description: Permissões insuficientes
+        "404":
+          description: Bilhete não encontrado
+        "409":
+          description: Bilhete já utilizado ou indisponível
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
