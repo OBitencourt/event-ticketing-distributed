@@ -7,7 +7,7 @@ da ESTG/IPVC — 2026/2027.
 ## Elementos do grupo
 
 - Arthur Silva — 35227
-- Nome do colega — Número de aluno
+- Pedro Nunes — 36644
 
 ## Tema
 
@@ -35,11 +35,11 @@ de bilhetes, através de dois serviços independentes.
 
 ## Arquitetura
 
-| Componente | Porta interna | Porta publicada |
-| --- | --- | --- |
-| API principal | 3000 | 8080 |
-| Ticket Validation | 3001 | Não publicada |
-| PostgreSQL | 5432 | 5432 |
+| Componente        | Porta interna | Porta publicada |
+| ----------------- | ------------- | --------------- |
+| API principal     | 3000          | 8080            |
+| Ticket Validation | 3001          | Não publicada   |
+| PostgreSQL        | 5432          | 5432            |
 
 - **API principal:** futura gestão de eventos, tipos de bilhetes,
   encomendas, bilhetes e utilizadores.
